@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Customização Profissional</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Cores de fundo definidas
+                        'soft-blue': '#BBDEFB',
+                        'soft-green': '#C8E6C9',
+                        'soft-yellow': '#FFF9C4',
+                        'soft-purple': '#E1BEE7',
+                        // Cores da interface
+                        'primary': '#1e40af', 
+                        'bg-default': '#f9fafb',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            /* Transição para a cor de fundo */
+            transition: background-color 0.6s ease-in-out; 
+        }
+        .color-button.active {
+            /* Estilo para indicar o botão/cor que está ativo */
+            outline: 3px solid #1e40af; /* Borda primária */
+            outline-offset: 2px;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.4); /* Sombra mais intensa */
+        }
+        .color-button {
+             /* Remove o outline padrão ao focar no botão e adiciona transição */
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        /* Estilo para a mensagem de erro */
+        .error-message {
+            color: #ef4444; /* Cor vermelha do Tailwind (red-500) */
+            font-size: 0.875rem; /* Tamanho da fonte pequeno */
+            margin-top: 5px;
+            display: none; /* Escondido por padrão */
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="bg-bg-default font-sans text-gray-800 flex justify-center items-center min-h-screen">
+
+    <div id="main-card" 
+         class="container bg-white p-8 md:p-10 rounded-xl shadow-2xl w-full max-w-lg mx-auto my-12 
+                border border-gray-200">
+
+        <header class="mb-8">
+            <h1 class="text-3xl font-extrabold text-primary mb-2">
+                Alterar cor do plano de fundo
+            </h1>
+            <p class="text-gray-500">
+                Ajuste os detalhes de identificação e selecione uma cor de fundo para a interface.
+            </p>
+        </header>
+
+        <section>
+            
+            <div class="mb-6 text-left">
+                <label for="nome" class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-user mr-2 text-primary"></i>
+                    Digite seu nome:
+                </label>
+                <input type="text" id="nome" maxlength="30" 
+                       placeholder="Máximo 30 caracteres"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 
+                              focus:border-blue-500 shadow-sm transition duration-150 ease-in-out">
+                <p id="nome-error" class="error-message">Por favor, digite seu nome (mínimo 3 caracteres).</p>
+            </div>
+
+            <div class="mb-8 text-left">
+                <label for="data" class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-calendar-alt mr-2 text-primary"></i>
+                    Digite a data:
+                </label>
+                <input type="text" id="data" maxlength="8" 
+                       placeholder="Ex: DD/MM/AA"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 
+                              focus:border-blue-500 shadow-sm transition duration-150 ease-in-out">
+                <p id="data-error" class="error-message">A data deve estar no formato DD/MM/AA.</p>
+            </div>
+        </section>
+        
+        <div class="text-center mb-8">
+            <button id="validate-button" class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-lg 
+                                               hover:bg-indigo-700 transition duration-150 transform hover:scale-105">
+                <i class="fas fa-check-circle mr-2"></i> Confirmar Detalhes
+            </button>
+        </div>
+
+        <section>
+            <h2 class="text-lg font-semibold text-gray-700 mb-4 text-left border-t pt-4">
+                Opções de Cor:
+            </h2>
+            <div class="button-group flex justify-between space-x-3">
+                
+                <button id="btn-blue" class="color-button flex-1 py-3 px-2 rounded-lg text-center font-bold text-gray-800 
+                                              bg-soft-blue hover:shadow-md hover:scale-105" 
+                        data-color="#BBDEFB">
+                    <i class="fas fa-tint mr-1"></i> Azul
+                </button>
+                
+                <button id="btn-green" class="color-button flex-1 py-3 px-2 rounded-lg text-center font-bold text-gray-800 
+                                               bg-soft-green hover:shadow-md hover:scale-105" 
+                        data-color="#C8E6C9">
+                    <i class="fas fa-leaf mr-1"></i> Verde
+                </button>
+                
+                <button id="btn-yellow" class="color-button flex-1 py-3 px-2 rounded-lg text-center font-bold text-gray-800 
+                                                bg-soft-yellow hover:shadow-md hover:scale-105" 
+                        data-color="#FFF9C4">
+                    <i class="fas fa-sun mr-1"></i> Amarelo
+                </button>
+                
+                <button id="btn-purple" class="color-button flex-1 py-3 px-2 rounded-lg text-center font-bold text-gray-800 
+                                                bg-soft-purple hover:shadow-md hover:scale-105" 
+                        data-color="#E1BEE7">
+                    <i class="fas fa-magic mr-1"></i> Roxo
+                </button>
+            </div>
+        </section>
+        
+    </div>
+
+    <script>
+        // Referências aos elementos
+        const bodyElement = document.body;
+        const colorButtons = document.querySelectorAll('.color-button');
+        const validateButton = document.getElementById('validate-button');
+        const inputNome = document.getElementById('nome');
+        const inputData = document.getElementById('data');
+        const errorNome = document.getElementById('nome-error');
+        const errorData = document.getElementById('data-error');
+        
+        // Chave de armazenamento local
+        const storageKey = 'bg-theme-color';
+        
+        /**
+         * FUNÇÃO: Carrega a cor salva do localStorage e aplica ao carregar a página.
+         */
+        function loadSavedColor() {
+            const savedColor = localStorage.getItem(storageKey);
+            if (savedColor) {
+                // Aplica a cor salva
+                bodyElement.style.backgroundColor = savedColor;
+                
+                // Encontra e define o botão ativo correspondente
+                deactivateAllButtons();
+                colorButtons.forEach(button => {
+                    if (button.getAttribute('data-color') === savedColor) {
+                        button.classList.add('active');
+                    }
+                });
+            } else {
+                // Se não houver cor salva, define o padrão (Azul)
+                const defaultButton = document.getElementById('btn-blue');
+                if (defaultButton) {
+                    const defaultColor = defaultButton.getAttribute('data-color');
+                    bodyElement.style.backgroundColor = defaultColor;
+                    defaultButton.classList.add('active');
+                }
+            }
+        }
+
+        /**
+         * FUNÇÃO: Remove a classe 'active' de todos os botões.
+         */
+        function deactivateAllButtons() {
+            colorButtons.forEach(btn => btn.classList.remove('active'));
+        }
+
+        /**
+         * FUNÇÃO: Altera a cor, define o estado ativo e SALVA a cor no localStorage.
+         */
+        function changeBackgroundColor(event) {
+            const clickedButton = event.currentTarget;
+            const newColor = clickedButton.getAttribute('data-color');
+            
+            // 1. Altera o fundo
+            bodyElement.style.backgroundColor = newColor;
+
+            // 2. Gerencia o estado ativo
+            deactivateAllButtons();
+            clickedButton.classList.add('active');
+            
+            // 3. SALVA a nova cor no armazenamento local
+            try {
+                localStorage.setItem(storageKey, newColor);
+                console.log('Cor salva no localStorage:', newColor);
+            } catch (e) {
+                console.error('Erro ao salvar no localStorage:', e);
+            }
+        }
+
+        /**
+         * FUNÇÃO: Valida os campos do formulário (Nome e Data).
+         */
+        function validateForm() {
+            let isValid = true;
+            
+            // Validação do Nome: Não vazio e mínimo de 3 caracteres
+            if (inputNome.value.trim().length < 3) {
+                errorNome.style.display = 'block';
+                inputNome.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                errorNome.style.display = 'none';
+                inputNome.classList.remove('border-red-500');
+            }
+            
+            // Validação da Data: Formato DD/MM/AA (regex simples)
+            const dateRegex = /^\d{2}\/\d{2}\/\d{2}$/;
+            if (!dateRegex.test(inputData.value.trim())) {
+                errorData.style.display = 'block';
+                inputData.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                errorData.style.display = 'none';
+                inputData.classList.remove('border-red-500');
+            }
+
+            if (isValid) {
+                // Feedback de sucesso
+                validateButton.textContent = 'Detalhes Confirmados!';
+                validateButton.classList.replace('bg-indigo-600', 'bg-green-600');
+                setTimeout(() => {
+                    validateButton.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Confirmar Detalhes';
+                    validateButton.classList.replace('bg-green-600', 'bg-indigo-600');
+                }, 3000);
+                console.log('Formulário Válido!');
+            } else {
+                // Feedback de erro
+                console.log('Formulário Inválido! Verifique as mensagens de erro.');
+            }
+            return isValid;
+        }
+
+        // --- Adicionar Listeners de Evento ---
+        
+        // 1. Ouvintes para os botões de cor
+        colorButtons.forEach(button => {
+            button.addEventListener('click', changeBackgroundColor);
+        });
+        
+        // 2. Ouvinte para o botão de validação
+        validateButton.addEventListener('click', validateForm);
+
+        // 3. Carregar cor salva ao inicializar a página
+        document.addEventListener('DOMContentLoaded', loadSavedColor);
+        
+    </script>
+
+</body>
+</html>
